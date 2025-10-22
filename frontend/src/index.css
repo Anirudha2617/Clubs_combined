@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Light mode - matching palette */
+    --background: 0 0% 100%;
+    --foreground: 258 60% 12%;
+    
+    --surface: 252 100% 99%;
+    --surface-elevated: 0 0% 100%;
+    
+    --card: 252 100% 99%;
+    --card-foreground: 258 60% 12%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 258 60% 12%;
+    
+    /* Brand colors from palette */
+    --primary: 314 66% 41%; /* #A72693 magenta */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 250 50% 38%; /* #4A3A93 indigo */
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 55 100% 91%; /* #FFF9D6 soft gold */
+    --accent-foreground: 258 60% 12%;
+    
+    --gold: 54 61% 81%; /* #EAE7AF pale gold */
+    --gold-foreground: 258 60% 12%;
+    
+    --magenta: 314 78% 66%; /* #E86EA6 light magenta for CTAs */
+    --magenta-foreground: 0 0% 100%;
+    
+    --muted: 250 10% 60%;
+    --muted-foreground: 250 8% 56%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 250 10% 88%;
+    --input: 250 10% 88%;
+    --ring: 314 66% 41%;
+    
+    --radius: 1rem;
+    
+    /* Glow effects */
+    --glow-primary: 314 66% 41% / 0.2;
+    --glow-secondary: 250 50% 38% / 0.2;
+  }
+
+  .dark {
+    /* Dark mode - exact palette */
+    --background: 258 53% 9%; /* #160F30 almost-black */
+    --foreground: 54 61% 81%; /* #EAE7AF pale gold */
+    
+    --surface: 250 48% 14%;
+    --surface-elevated: 250 48% 18%;
+    
+    --card: 250 48% 14%;
+    --card-foreground: 54 61% 81%;
+    
+    --popover: 250 48% 14%;
+    --popover-foreground: 54 61% 81%;
+    
+    /* Brand colors */
+    --primary: 314 66% 41%; /* #A72693 magenta */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 250 60% 23%; /* #241663 deep indigo */
+    --secondary-foreground: 54 61% 81%;
+    
+    --accent: 54 61% 81%; /* #EAE7AF pale gold */
+    --accent-foreground: 258 53% 9%;
+    
+    --gold: 54 61% 81%; /* #EAE7AF */
+    --gold-foreground: 258 53% 9%;
+    
+    --magenta: 314 66% 41%; /* #A72693 */
+    --magenta-foreground: 0 0% 100%;
+    
+    --muted: 250 40% 30%;
+    --muted-foreground: 250 20% 65%;
+    
+    --destructive: 0 63% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 250 40% 25%;
+    --input: 250 40% 25%;
+    --ring: 314 66% 41%;
+    
+    /* Enhanced glow for dark mode */
+    --glow-primary: 314 66% 41% / 0.3;
+    --glow-secondary: 250 60% 23% / 0.3;
+    --glow-gold: 54 61% 81% / 0.15;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  /* Glassmorphism utilities */
+  .glass {
+    @apply backdrop-blur-xl bg-surface/80 border border-border/50;
+  }
+  
+  .glass-elevated {
+    @apply backdrop-blur-xl bg-surface-elevated/90 border border-border/50;
+  }
+  
+  /* Glow effects */
+  .glow-primary {
+    box-shadow: 0 0 24px hsl(var(--glow-primary)), 0 8px 16px hsl(var(--glow-primary));
+  }
+  
+  .glow-secondary {
+    box-shadow: 0 0 20px hsl(var(--glow-secondary));
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 16px hsl(var(--glow-gold));
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
